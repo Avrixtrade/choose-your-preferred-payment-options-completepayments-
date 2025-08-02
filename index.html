@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Methods</title>
+<style>
+    body {
+        background-color: #032b52;
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+    }
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 18px;
+        margin: 15px 0;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .btn img {
+        width: 32px;
+        height: 32px;
+        margin-right: 15px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+    
+    /* Button colors */
+    .blue { 
+        background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+        color: white;
+    }
+    .purple {
+        background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        color: white;
+    }
+    .green { 
+        background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+        color: white;
+    }
+    
+    /* Hover effects */
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .btn:hover img {
+        transform: rotate(5deg) scale(1.1);
+    }
+    
+    /* Glow effect */
+    .btn::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255,255,255,0.15);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .btn:hover::after {
+        opacity: 1;
+    }
+    
+    /* Payment method specific icons */
+    .mpesa-icon {
+        background-color: #fff;
+        border-radius: 50%;
+        padding: 3px;
+    }
+    .header {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .header h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+    .header p {
+        color: #93c5fd;
+        margin-top: 0;
+    }
+    
+    /* Terms and Conditions Section */
+    .terms-container {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .terms-title {
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .terms-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #60a5fa 50%, rgba(255,255,255,0) 100%);
+    }
+    .terms-list {
+        color: #e5e7eb;
+        font-size: 14px;
+        line-height: 1.6;
+        padding-left: 20px;
+    }
+    .terms-list li {
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 15px;
+    }
+    .terms-list li:before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #60a5fa;
+        font-weight: bold;
+    }
+    .highlight {
+        color: #fbbf24;
+        font-weight: 500;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Select Payment Method</h1>
+            <p>Choose your preferred payment option</p>
+        </div>
+        
+        <!-- Credit Card -->
+        <button class="btn blue" onclick="window.open('https://avrixtrade.github.io/makepaymentwith-creditcard-completethedetailandwaitforpaymentprocessing..../', '_blank')">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Credit Card"> Credit Card
+        </button>
+        
+        <!-- Tron TRC20 -->
+        <button class="btn purple" onclick="window.open('https://avrixtrade.github.io/makepaymentbinancetron-trc20-address-TDURyBZDt2rHSMtcdcL4MEiY1sqdsKoJ7N-completesend/', '_blank')">
+            TRON (TRC20)
+        </button>
+        
+        <!-- MPESA -->
+        <button class="btn green" onclick="window.open('https://avrixtrade.github.io/makepaymentgotoM-pesa-kenya-paybill-4084333-account-number-1433421-completethepayment/', '_blank')">
+            <img class="mpesa-icon" src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" alt="MPESA"> M-PESA (KENYA)
+        </button>
+        
+        <!-- Terms and Conditions -->
+        <div class="terms-container">
+            <div class="terms-title">Payment Terms & Conditions</div>
+            <ul class="terms-list">
+                <li>All payments are processed securely and encrypted</li>
+                <li>Credit card payments have a minimum amount of <span class="highlight">$1.50</span></li>
+                <li>M-PESA payments have a minimum amount of <span class="highlight">KES 50</span></li>
+                <li>TRON (TRC20) payments must be in <span class="highlight">USDT</span> with minimum <span class="highlight">1 USDT</span></li>
+                <li>For cryptocurrency payments, ensure you send to the correct wallet address</li>
+                <li>Cryptocurrency transactions <span class="highlight">cannot be reversed</span> once confirmed on the blockchain</li>
+                <li>M-PESA payments may take up to <span class="highlight">1 minute</span> to reflect in our system</li>
+                <li>Credit card payments are processed <span class="highlight">instantly</span></li>
+                <li>For any payment issues, contact support with your transaction details</li>
+                <li>Refunds will be processed using the original payment method</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Credit Card Payment Section -->
+    <div id="credit-card-payment" style="display: none;">
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Secure Payment</title>
+            <script src="https://js.paystack.co/v1/inline.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+            <style>
+                body {
+                    font-family: 'Arial', sans-serif;
+                    max-width: 450px;
+                    margin: 0 auto;
+                    padding: 20px;
+                    background-color: #f8f9fa;
+                }
+                .payment-container {
+                    background-color: white;
+                    padding: 30px;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                    text-align: center;
+                    position: relative;
+                }
+                h1 {
+                    color: #0ab885;
+                    margin-bottom: 25px;
+                    font-size: 24px;
+                    font-weight: 600;
+                }
+                .form-group {
+                    margin-bottom: 25px;
+                    text-align: left;
+                }
+                label {
+                    display: block;
+                    margin-bottom: 10px;
+                    font-weight: 500;
+                    color: #333;
+                }
+                .currency-symbol {
+                    position: relative;
+                }
+                .currency-symbol:before {
+                    content: "$";
+                    position: absolute;
+                    left: 15px;
+                    top: 15px;
+                    color: #555;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+                #amount {
+                    padding: 14px 15px 14px 40px;
+                    font-size: 16px;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    width: 100%;
+                    box-sizing: border-box;
+                    transition: border-color 0.3s;
+                }
+                #amount:focus {
+                    border-color: #0ab885;
+                    outline: none;
+                }
+                #fullname {
+                    padding: 14px 15px;
+                    font-size: 16px;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    width: 100%;
+                    box-sizing: border-box;
+                    transition: border-color 0.3s;
+                }
+                #fullname:focus {
+                    border-color: #0ab885;
+                    outline: none;
+                }
+                button {
+                    background-color: #0ab885;
+                    color: white;
+                    border: none;
+                    padding: 16px;
+                    font-size: 18px;
+                    font-weight: bold;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    width: 100%;
+                    transition: all 0.3s;
+                    margin-top: 15px;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                }
+                button:hover {
+                    background-color: #089c6e;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(10, 184, 133, 0.3);
+                }
+                .payment-methods {
+                    margin-top: 30px;
+                    padding-top: 25px;
+                    border-top: 1px solid #eee;
+                }
+                .payment-methods h3 {
+                    color: #666;
+                    font-size: 14px;
+                    margin-bottom: 15px;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                .cards {
+                    display: flex;
+                    justify-content: center;
+                    gap: 15px;
+                    flex-wrap: wrap;
+                }
+                .card-icon {
+                    font-size: 32px;
+                    color: #555;
+                    transition: transform 0.3s;
+                }
+                .card-icon:hover {
+                    transform: scale(1.1);
+                }
+                .fa-cc-visa { color: #1a1f71; }
+                .fa-cc-mastercard { color: #eb001b; }
+                .fa-cc-amex { color: #016fd0; }
+                .fa-apple-pay { color: #000; }
+                .fa-cc-discover { color: #ff6000; }
+                
+                /* Error message styling */
+                .error-message {
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background-color: #ff4444;
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                    z-index: 1000;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+                }
+                .error-message i {
+                    font-size: 20px;
+                }
+                @keyframes slideIn {
+                    from { top: -50px; opacity: 0; }
+                    to { top: 20px; opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="payment-container">
+                <h1>Secure Payment</h1>
+                
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Amount (USD)</label>
+                    <div class="currency-symbol">
+                        <input type="number" id="amount" placeholder="1.50" min="1.5" step="0.01" required>
+                    </div>
+                </div>
+                
+                <button onclick="payWithPaystack()">CONFIRM PAYMENT</button>
+                
+                <div class="payment-methods">
+                    <h3>We Accept</h3>
+                    <div class="cards">
+                        <i class="fab fa-cc-visa card-icon" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard card-icon" title="Mastercard"></i>
+                        <i class="fab fa-cc-discover card-icon" title="Verve"></i>
+                        <i class="fab fa-cc-amex card-icon" title="American Express"></i>
+                        <i class="fab fa-apple-pay card-icon" title="Apple Pay"></i>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function showError(message) {
+                    // Remove any existing error messages
+                    const existingError = document.querySelector('.error-message');
+                    if (existingError) {
+                        existingError.remove();
+                    }
+                    
+                    // Create new error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-message';
+                    errorDiv.innerHTML = `
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>${message}</span>
+                    `;
+                    
+                    document.body.appendChild(errorDiv);
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        if (errorDiv.parentNode) {
+                            errorDiv.parentNode.removeChild(errorDiv);
+                        }
+                    }, 3000);
+                }
+
+                function payWithPaystack() {
+                    const amount = parseFloat(document.getElementById('amount').value);
+                    const fullname = document.getElementById('fullname').value;
+                    
+                    if (!amount || amount < 1.5) {
+                        showError('Minimum payment amount is $1.50');
+                        return;
+                    }
+                    
+                    if (!fullname) {
+                        showError('Please enter your full name');
+                        return;
+                    }
+                    
+                    // Split full name into first and last name
+                    const nameParts = fullname.trim().split(/\s+/);
+                    const firstname = nameParts[0] || '';
+                    const lastname = nameParts.slice(1).join(' ') || 'Customer';
+                    
+                    // Convert amount to cents
+                    const amountInCents = Math.round(amount * 100);
+                    
+                    const handler = PaystackPop.setup({
+                        key: 'pk_live_5228154f9d26a89f33933b17b3b582ae570f0d9f',
+                        email: 'customer@gmail.com',
+                        amount: amountInCents,
+                        currency: 'USD',
+                        ref: 'PS_' + Math.floor((Math.random() * 1000000000) + 1),
+                        firstname: firstname,
+                        lastname: lastname,
+                        callback: function(response) {
+                            alert('Payment complete! Reference: ' + response.reference);
+                        },
+                        onClose: function() {
+                            console.log('Payment window closed');
+                        }
+                    });
+                    handler.openIframe();
+                }
+            </script>
+        </body>
+        </html>
+    </div>
+
+    <script>
+        // This script will handle showing the payment form when the credit card button is clicked
+        document.querySelector('.btn.blue').addEventListener('click', function() {
+            // Create a new window with the payment form
+            const paymentWindow = window.open('', '_blank');
+            paymentWindow.document.write(document.getElementById('credit-card-payment').innerHTML);
+            paymentWindow.document.close();
+        });
+    </script>
+</body>
+</html>
